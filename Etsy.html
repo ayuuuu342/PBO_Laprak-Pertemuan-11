@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etsy - Belanja Barang Unik, Kustom, dan Vintage</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Graphik:wght@400;500;600;700&family=Pitch+Sans:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --orange: #F1641E;
+            --orange-dark: #BC4A11;
+            --black: #222222;
+            --gray: #6B6B6B;
+            --light-gray: #F5F5F5;
+            --border: #DDDDDD;
+            --bg: #F8F7F4;
+            --purple-dark: #2F163F;
+            --green: #2E6B26;
+        }
+
+        body {
+            font-family: 'Nunito Sans', sans-serif;
+            color: var(--black);
+            background: white;
+        }
+
+        /* NAVBAR */
+        .navbar-etsy {
+            border-bottom: 1px solid var(--border);
+            padding: 12px 0;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-inner {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo-etsy {
+            font-size: 30px;
+            font-weight: 900;
+            color: var(--orange);
+            text-decoration: none;
+            font-family: 'DM Serif Display', serif;
+            letter-spacing: -0.5px;
+            flex-shrink: 0;
+        }
+
+        .nav-categories-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--black);
+            background: none;
+            border: none;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .search-wrapper {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            background: white;
+            border: 2px solid var(--black);
+            border-radius: 48px;
+            overflow: hidden;
+        }
+        .search-wrapper input {
+            flex: 1;
+            border: none;
+            padding: 10px 18px;
+            font-size: 14px;
+            outline: none;
+            background: transparent;
+            font-family: 'Nunito Sans', sans-serif;
+        }
+        .search-btn {
+            background: var(--orange);
+            border: none;
+            padding:20px 18px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .search-btn:hover { background: var(--orange-dark); }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-shrink: 0;
+        }
+        .nav-right a {
+            color: var(--black);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .nav-right a:hover { color: var(--orange); }
+        .nav-right .icon-btn {
+            font-size: 22px;
+            position: relative;
+        }
+
+        /* SUB NAV */
+        .sub-nav {
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 8px 0;
+        }
+        .sub-nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 20px;
+            display: flex;
+            gap:30px;
+            align-items: center;
+        }
+        .sub-nav a {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--black);
+            text-decoration: none;
+            white-space: nowrap;
+            padding: 4px 0;
+        }
+        .sub-nav a:hover { text-decoration: underline; }
+
+        /* HERO BANNER */
+        .hero-banner {
+            background: var(--bg);
+            padding: 16px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            height: 420px;
+        }
+        .hero-left {
+            background: #D9E4EC;
+            border-radius: 12px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-left h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 38px;
+            line-height: 1.2;
+            font-weight: 400;
+            color: #1A1A1A;
+            margin-bottom: 20px;
+        }
+        .btn-hero {
+            background: #222;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            width: fit-content;
+            transition: background 0.2s;
+        }
+        .btn-hero:hover { background: #444; }
+
+        .hero-img {
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        .hero-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hero-img-overlay {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            right: 16px;
+            color: white;
+        }
+        .hero-img-overlay h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 22px;
+            font-weight: 400;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+        }
+        .hero-img-overlay a {
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* CONTAINER */
+        .page-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* SECTION */
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .section-subtitle {
+            font-size: 13px;
+            color: var(--gray);
+            margin-bottom: 16px;
+        }
+
+        /* DEALS SECTION */
+        .deals-section {
+            padding: 32px 0 24px;
+            background: var(--bg);
+        }
+        .deals-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        .deals-header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .deals-timer {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            color: var(--gray);
+        }
+        .nav-arrow {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .nav-arrows { display: flex; gap: 8px; }
+
+        .deals-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+        }
+
+        .deal-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .deal-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+        .deal-img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            background: #eee;
+        }
+        .deal-info { padding: 10px 8px 12px; }
+        .deal-title {
+            font-size: 13px;
+            color: #222;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+        .deal-rating {
+            font-size: 12px;
+            color: #555;
+            margin-bottom: 4px;
+        }
+        .deal-rating .star { color: #F5A623; }
+        .deal-price {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--green);
+        }
+        .deal-original {
+            font-size: 12px;
+            color: var(--gray);
+            text-decoration: line-through;
+            margin-left: 4px;
+        }
+        .deal-badge {
+            display: inline-block;
+            background: #23711A;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 4px;
+            margin-top: 4px;
+        }
+        .deal-tag {
+            font-size: 11px;
+            color: var(--gray);
+            margin-top: 2px;
+        }
+
+        /* EID SECTION */
+        .eid-section {
+            padding: 32px 0;
+            background: var(--bg);
+        }
+        .eid-header {
+            margin-bottom: 16px;
+        }
+        .eid-header h2 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+        .btn-outline-pill {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        .eid-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+            height: 250px;
+        }
+        .eid-big {
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        .eid-big img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .eid-big-label {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+        }
+        .eid-small-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+            height: 160px;
+        }
+        .eid-small {
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        .eid-small img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .eid-price-tag {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            background: white;
+            border-radius: 20px;
+            padding: 3px 10px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* GIFTS SECTION */
+        .gifts-section {
+            padding: 32px 0;
+            background: var(--bg);
+        }
+        .gifts-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+        }
+        .gift-card {
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            aspect-ratio: 1/1;
+        }
+        .gift-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .gift-card:hover img { transform: scale(1.05); }
+        .gift-label {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--black);
+            background: rgba(255,255,255,0.92);
+            border-radius: 6px;
+            padding: 6px 10px;
+            text-align: center;
+        }
+
+        /* INTERESTS SECTION */
+        .interests-section {
+            padding: 32px 0;
+            background: var(--bg);
+        }
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        .interest-card {
+            cursor: pointer;
+        }
+        .interest-img {
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 1/1;
+            margin-bottom: 10px;
+        }
+        .interest-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .interest-card:hover .interest-img img { transform: scale(1.05); }
+        .interest-name {
+            font-size: 15px;
+            font-weight: 700;
+            text-align: center;
+            color: #222;
+        }
+        .interest-sub {
+            font-size: 13px;
+            color: var(--gray);
+            text-align: center;
+        }
+
+        /* EDITORS PICKS */
+        .editors-section {
+            padding: 32px 0;
+            background: var(--bg);
+        }
+        .editors-grid {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 16px;
+            align-items: start;
+        }
+        .editors-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 8px 0;
+        }
+        .editors-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray);
+            margin-bottom: 8px;
+        }
+        .editors-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 36px;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 12px;
+        }
+        .editors-desc {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+        /* 6-image mosaic: top row 2 images, bottom row 4 images */
+        .editors-mosaic {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .editors-row-top {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            height: 220px;
+        }
+        .editors-row-bottom {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 12px;
+            height: 220px;
+        }
+        .editor-img {
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            height: 100%;
+        }
+        .editor-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .play-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 34px;
+            height: 34px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            cursor: pointer;
+        }
+        .price-tag {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: white;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .heart-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 32px;
+            height: 32px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            color: #555;
+        }
+
+        /* ABOU */
+        .about-etsy {
+            background: #F0EDEA;
+            padding: 64px 0;
+        }
+        .about-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 42px;
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+        .story-link {
+            display: block;
+            text-align: center;
+            color: #222;
+            text-decoration: underline;
+            font-size: 14px;
+            margin-bottom: 40px;
+        }
+        .about-cols {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        .about-col h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .about-col p { font-size: 14px; color: #444; line-height: 1.6; }
+        .about-col a { color: #222; text-decoration: underline; font-size: 14px; }
+        .help-center {
+            text-align: center;
+            margin-top: 56px;
+        }
+        .help-center h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .btn-outline-dark {
+            background: white;
+            border: 2px solid #222;
+            border-radius: 40px;
+            padding: 12px 32px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .btn-outline-dark:hover { background: #f5f5f5; }
+
+        /* NEWSLETTER */
+        .newsletter {
+            background: #EBE4F0;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .newsletter p {
+            font-size: 15px;
+            font-weight: 600;
+            max-width: 600px;
+            margin: 0 auto 16px;
+        }
+        .newsletter-form {
+            display: flex;
+            max-width: 480px;
+            margin: 0 auto;
+            gap: 0;
+            border: 1px solid #B0A0B8;
+            border-radius: 60px;
+            overflow: hidden;
+            background: white;
+        }
+        .newsletter-form input {
+            flex: 1;
+            padding: 13px 20px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            font-family: 'Nunito Sans', sans-serif;
+            background: transparent;
+        }
+        .newsletter-form button {
+            background: #222;
+            color: white;
+            border: none;
+            padding: 13px 28px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 0 60px 60px 0;
+        }
+        .newsletter-form button:hover { background: #444; }
+        .renewable {
+            margin-top: 24px;
+            font-size: 13px;
+            color: #555;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        /*FOOTER */
+        .footer-etsy {
+            background: #2F163F;
+            color: white;
+            padding: 48px 0 24px;
+        }
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 220px repeat(4, 1fr);
+            gap: 32px;
+        }
+        .etsy-logo-box {
+            width: 72px;
+            height: 72px;
+            background: var(--orange);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'DM Serif Display', serif;
+            font-size: 22px;
+            color: white;
+            margin-bottom: 16px;
+        }
+        .app-badge {
+            background: #4A3560;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .footer-col h5 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: white;
+        }
+        .footer-col a {
+            display: block;
+            color: #C8B8D8;
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+        .footer-col a:hover { color: white; }
+        .social-icons {
+            display: flex;
+            gap: 14px;
+            font-size: 20px;
+            margin-top: 12px;
+        }
+        .social-icons a { color: white; }
+        .footer-divider {
+            border-color: #4A2A6A;
+            margin: 32px 0 20px;
+        }
+        .footer-bottom {
+            background: #1E0A2E;
+            padding: 16px 20px;
+            font-size: 12px;
+            color: #aaa;
+        }
+        .footer-bottom-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .footer-bottom a {
+            color: #ddd;
+            text-decoration: none;
+            margin-left: 12px;
+        }
+        .footer-bottom a:hover { text-decoration: underline; }
+
+        /*RESPONSIVE */
+        @media (max-width: 900px) {
+            .hero-grid { grid-template-columns: 1fr; height: auto; }
+            .deals-grid { grid-template-columns: repeat(2, 1fr); }
+            .eid-grid { grid-template-columns: 1fr 1fr; height: auto; }
+            .eid-small-grid { grid-template-columns: repeat(3, 1fr); }
+            .interests-grid { grid-template-columns: repeat(2, 1fr); }
+            .editors-grid { grid-template-columns: 1fr; height: auto; }
+            .about-cols { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .deals-grid { grid-template-columns: repeat(2, 1fr); }
+            .gifts-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!--NAVBAR-->
+<nav class="navbar-etsy">
+    <div class="navbar-inner">
+        <a href="#" class="logo-etsy">etsy</a>
+        <button class="nav-categories-btn">
+            <i class="fas fa-bars"></i> Categories
+        </button>
+        <div class="search-wrapper">
+            <input type="text" placeholder="Search for anything">
+            <button class="search-btn"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="nav-right">
+            <a href="#">Sign in</a>
+            <a href="#" class="icon-btn"><i class="fas fa-heart"></i></a>
+            <a href="#" class="icon-btn"><i class="fas fa-shopping-cart"></i></a>
+        </div>
+    </div>
+</nav>
+
+<!--SUB NAV-->
+<div class="sub-nav">
+    <div class="sub-nav-inner">
+        <a href="#"><i class="fas fa-gift me-1"></i> Gifts</a>
+        <a href="#">Top Wedding Trends</a>
+        <a href="#">Home Favorites</a>
+        <a href="#">Fashion Finds</a>
+        <a href="#">Vintage</a>
+        <a href="#">Registry</a>
+    </div>
+</div>
+
+<!--HERO BANNER-->
+<div style="background: var(--bg); padding: 16px 0;">
+    <div class="page-container">
+        <div class="hero-grid">
+            <div class="hero-left">
+                <h1>How to plan your perfect wedding</h1>
+                <button class="btn-hero">Start right here</button>
+            </div>
+            <div class="hero-img">
+                <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=600&auto=format&fit=crop" alt="Wedding matches">
+            </div>
+            <div class="hero-img">
+                <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&auto=format&fit=crop" alt="Decor expert">
+                <div class="hero-img-overlay">
+                    <h3>See this Etsy decor expert's art picks</h3>
+                    <a href="#">Shop now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!---FEATURED INTERESTS-->
+<div class="interests-section">
+    <div class="page-container">
+        <h2 class="section-title" style="margin-bottom: 16px;">Jump into featured interests</h2>
+        <div class="interests-grid">
+            <div class="interest-card">
+                <div class="interest-img">
+                    <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?w=400&auto=format&fit=crop" alt="Luxe Boho">
+                </div>
+                <div class="interest-name">Luxe Boho</div>
+                <div class="interest-sub">Grounded glam</div>
+            </div>
+            <div class="interest-card">
+                <div class="interest-img">
+                    <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=400&auto=format&fit=crop" alt="Stay in Bed">
+                </div>
+                <div class="interest-name">Stay in Bed</div>
+                <div class="interest-sub">Chic sleep staples</div>
+            </div>
+            <div class="interest-card">
+                <div class="interest-img">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTOSL24p71wwzcuifyc8Vurb4PTw3OnR6OjA&s" alt="Virtual Surrealism">
+                </div>
+                <div class="interest-name">Virtual Surrealism</div>
+                <div class="interest-sub">Vivid visuals</div>
+            </div>
+            <div class="interest-card">
+                <div class="interest-img">
+                    <img src="https://images.unsplash.com/photo-1608734265656-f035d3e7bcbf?w=400&auto=format&fit=crop" alt="Spectrum of Purples">
+                </div>
+                <div class="interest-name">Spectrum of Purples</div>
+                <div class="interest-sub">Vivid and vibrant</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--EID GIFTS-->
+<div class="eid-section">
+    <div class="page-container">
+        <div class="eid-header">
+            <h2>Etsy-special gifts for Eid</h2>
+            <button class="btn-outline-pill">Get inspired</button>
+        </div>
+        <div class="eid-grid">
+            <div class="eid-big">
+                <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=600&auto=format&fit=crop" alt="Pottery">
+                <div class="eid-big-label">Handmade Pottery</div>
+            </div>
+            <div class="eid-big">
+                <img src="https://images.unsplash.com/photo-1609743522471-83c84ce23e32?w=400&auto=format&fit=crop" alt="Portraits">
+                <div class="eid-big-label">Custom Family Portraits</div>
+            </div>
+            <div class="eid-big">
+                <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&auto=format&fit=crop" alt="Necklaces">
+                <div class="eid-big-label">Arabic Name Necklaces</div>
+            </div>
+        </div>
+        <div class="eid-small-grid" style="margin-top: 12px;">
+            <div class="eid-small">
+                <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=300&auto=format&fit=crop" alt="">
+                <div class="eid-price-tag">Rp 189,051</div>
+            </div>
+            <div class="eid-small">
+                <img src="https://dekayu.id/wp-content/uploads/2023/09/Pump-Stainless-Steel-6-300x300.jpg" alt="">
+                <div class="eid-price-tag">Rp 234,542</div>
+            </div>
+            <div class="eid-small">
+                <img src="https://images.unsplash.com/photo-1603400521630-9f2de124b33b?w=300&auto=format&fit=crop" alt="">
+                <div class="eid-price-tag">Rp 1,119,221</div>
+            </div>
+            <div class="eid-small">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKDR2wiG3trGMrrjeEZU6Lf0YKHO4eisVFdYk2EZZdaw&s" alt="">
+                <div class="eid-price-tag">Rp 1,743,119</div>
+            </div>
+            <div class="eid-small">
+                <img src="https://images.unsplash.com/photo-1615529182904-14819c35db37?w=300&auto=format&fit=crop" alt="">
+                <div class="eid-price-tag">Rp 390,574</div>
+            </div>
+            <div class="eid-small">
+                <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=300&auto=format&fit=crop" alt="">
+                <div class="eid-price-tag">Rp 1,043,119</div>
+            </div>
+        </div>
+
+        <div style="margin-top: 28px;">
+            <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 14px;">Gifts as special as they are</h3>
+            <div class="gifts-grid">
+                <div class="gift-card">
+                    <img src="https://images.unsplash.com/photo-1519058082700-08a0b56da9b4?w=300&auto=format&fit=crop" alt="Father's Day">
+                    <div class="gift-label">Father's Day Gifts</div>
+                </div>
+                <div class="gift-card">
+                    <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=300&auto=format&fit=crop" alt="Teacher Gifts">
+                    <div class="gift-label">Teacher Gifts</div>
+                </div>
+                <div class="gift-card">
+                    <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=300&auto=format&fit=crop" alt="Outdoor">
+                    <div class="gift-label">Outdoor & Garden Decor</div>
+                </div>
+                <div class="gift-card">
+                    <img src="https://images.unsplash.com/photo-1607344645866-009c320b63e0?w=300&auto=format&fit=crop" alt="Graduation">
+                    <div class="gift-label">Graduation Party Supplies</div>
+                </div>
+                <div class="gift-card">
+                    <img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=300&auto=format&fit=crop" alt="Baby Shower">
+                    <div class="gift-label">Baby Shower Gifts</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--TODAY'S BIG DEALS-->
+<div class="deals-section">
+    <div class="page-container">
+        <div class="deals-header">
+            <div class="deals-header-left">
+                <h2 class="section-title">Today's big deals</h2>
+                <div class="deals-timer">
+                    <i class="far fa-clock"></i>
+                    <span id="countdown">Fresh deals in 11:10:36</span>
+                </div>
+            </div>
+            <div class="nav-arrows">
+                <div class="nav-arrow"><i class="fas fa-chevron-left"></i></div>
+                <div class="nav-arrow"><i class="fas fa-chevron-right"></i></div>
+            </div>
+        </div>
+
+        <div class="deals-grid">
+            <div class="deal-card">
+                <img src="https://gampanggo.com/wp-content/uploads/2022/08/IMG-20220810-WA0041.jpg" class="deal-img" alt="Mug">
+                <div class="deal-info">
+                    <div class="deal-title">Mug Custom</div>
+                    <div class="deal-rating"><span class="star">★</span> 4.8</div>
+                    <div>
+                        <span class="deal-price">Rp 118,684</span>
+                        <span class="deal-original">Rp 296,710</span>
+                    </div>
+                    <div><span class="deal-badge">60% off</span></div>
+                    <div class="deal-tag">Biggest sale in 60+ days</div>
+                </div>
+            </div>
+            <div class="deal-card">
+                <img src="https://i.pinimg.com/736x/e3/e2/a7/e3e2a7e833bdaaa3726bd0b1a0bcc8f8.jpg" class="deal-img" alt="Butterfly">
+                <div class="deal-info">
+                    <div class="deal-title">Luna moth butterfly sun...</div>
+                    <div class="deal-rating"><span class="star">★</span> 5.0</div>
+                    <div>
+                        <span class="deal-price">Rp 733,211</span>
+                        <span class="deal-original">Rp 1,833,028</span>
+                    </div>
+                    <div><span class="deal-badge">60% off</span></div>
+                    <div class="deal-tag">Free shipping</div>
+                </div>
+            </div>
+            <div class="deal-card">
+                <img src="https://cdn.shopify.com/s/files/1/1942/2437/files/IMG_8816.jpg?v=1725048961" class="deal-img" alt="Necklace">
+                <div class="deal-info">
+                    <div class="deal-title">Custom Charm Neckla...</div>
+                    <div class="deal-rating"><span class="star">★</span> 4.9</div>
+                    <div>
+                        <span class="deal-price">Rp 284,404</span>
+                        <span class="deal-original">Rp 406,239</span>
+                    </div>
+                    <div><span class="deal-badge">30% off</span></div>
+                    <div class="deal-tag">Biggest sale in 60+ days</div>
+                </div>
+            </div>
+            <div class="deal-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvCEfryV0RQtjXuYkHErzhy1HC7S2zwBKxWQ&s" class="deal-img" alt="Tumbler">
+                <div class="deal-info">
+                    <div class="deal-title">Personalized Birth Flow...</div>
+                    <div class="deal-rating"><span class="star">★</span> 4.8</div>
+                    <div>
+                        <span class="deal-price">Rp 145,872</span>
+                        <span class="deal-original">Rp 243,119</span>
+                    </div>
+                    <div><span class="deal-badge">40% off</span></div>
+                    <div class="deal-tag">Biggest sale in 60+ days</div>
+                </div>
+            </div>
+            <div class="deal-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbN42zSQ8_SuKik2Yw6UHYiS6WInUomLy6Jg&s">" class="deal-img" alt="topi">
+                <div class="deal-info">
+                    <div class="deal-title">Topi LNGSHOT</div>
+                    <div class="deal-rating"><span class="star">★</span> 4.7</div>
+                    <div>
+                        <span class="deal-price">Rp 599,900</span>
+                        <span class="deal-original">Rp785,000</span>
+                    </div>
+                    <div><span class="deal-badge">50% off</span></div>
+                    <div class="deal-tag">Biggest sale in 60+ days</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--EDITORS' PICKS-->
+<div class="editors-section">
+    <div class="page-container">
+        <div class="editors-grid">
+            <!-- LEFT: text -->
+            <div class="editors-left">
+                <div class="editors-label">Editors' Picks</div>
+                <div class="editors-title">Furnishing Favorites</div>
+                <p class="editors-desc">Your one-stop shop for furniture, lighting, rugs, and more</p>
+                <button class="btn-outline-pill">Shop these unique finds</button>
+            </div>
+            <!-- RIGHT: image mosaic -->
+            <div class="editors-mosaic">
+                <!-- Top row: 3 images -->
+                <div class="editors-row-top">
+                    <div class="editor-img">
+                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&auto=format&fit=crop" alt="Sofa">
+                        <div class="play-btn"><i class="fas fa-play" style="font-size:9px; margin-left:2px;"></i></div>
+                    </div>
+                    <div class="editor-img">
+                        <img src="https://images.unsplash.com/photo-1594620302200-9a762244a156?w=500&auto=format&fit=crop" alt="Shelf">
+                        <div class="play-btn"><i class="fas fa-play" style="font-size:9px; margin-left:2px;"></i></div>
+                    </div>
+                    <div class="editor-img">
+                        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=500&auto=format&fit=crop" alt="Bed">
+                        <div class="price-tag">Rp 38,513,761</div>
+                    </div>
+                </div>
+                <!-- Bottom row: 4 images -->
+                <div class="editors-row-bottom">
+                    <div class="editor-img">
+                        <img src="https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=400&auto=format&fit=crop" alt="Nightstand">
+                    </div>
+                    <div class="editor-img">
+                        <img src="https://images.unsplash.com/photo-1580480055273-228ff5388ef8?w=400&auto=format&fit=crop" alt="Desk">
+                        <div class="play-btn"><i class="fas fa-play" style="font-size:9px; margin-left:2px;"></i></div>
+                    </div>
+                    <div class="editor-img">
+                        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400&auto=format&fit=crop" alt="Bed 2">
+                        <div class="heart-btn"><i class="far fa-heart"></i></div>
+                    </div>
+                    <div class="editor-img">
+                        <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=400&auto=format&fit=crop" alt="Sideboard">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--ABOUT-->
+<section class="about-etsy">
+    <div class="page-container">
+        <h2 class="about-title">What is Etsy?</h2>
+        <a href="#" class="story-link">Read our wonderfully weird story</a>
+
+        <div class="about-cols">
+            <div class="about-col">
+                <h3>A community doing good</h3>
+                <p>Etsy is a global online marketplace, where people come together to make, sell, buy, and collect unique items. We're also a community pushing for positive change for small businesses, people, and the planet.</p>
+                <br><a href="#">Here are some of the ways we're making a positive impact, together.</a>
+            </div>
+            <div class="about-col">
+                <h3>Support independent creators</h3>
+                <p>There's no Etsy warehouse – just millions of people selling the things they love. We make the whole process easy, helping you connect directly with makers to find something extraordinary.</p>
+            </div>
+            <div class="about-col">
+                <h3>Peace of mind</h3>
+                <p>Your privacy is the highest priority of our dedicated team. And if you ever need assistance, we are always ready to step in for support.</p>
+            </div>
+        </div>
+
+        <div class="help-center">
+            <h3>Have a question? Well, we've got some answers.</h3>
+            <button class="btn-outline-dark">Go to Help Center</button>
+        </div>
+    </div>
+</section>
+
+<!--NEWSLETTER-->
+<div class="newsletter">
+    <p>Yes! Send me exclusive offers, unique gift ideas, and personalized tips for shopping and selling on Etsy.</p>
+    <div class="newsletter-form">
+        <input type="email" placeholder="Enter your email">
+        <button>Subscribe</button>
+    </div>
+    <div class="renewable">
+        <i class="fas fa-globe"></i>
+        <span>Etsy is powered by 100% renewable electricity.</span>
+    </div>
+</div>
+
+<!--FOOTER-->
+<footer class="footer-etsy">
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div>
+                <div class="etsy-logo-box">etsy</div>
+                <button class="app-badge">Download the Etsy App</button>
+            </div>
+            <div class="footer-col">
+                <h5>Shop</h5>
+                <a href="#">Gift cards</a>
+                <a href="#">Etsy Registry</a>
+                <a href="#">Sitemap</a>
+                <a href="#">Etsy blog</a>
+                <a href="#">Etsy United Kingdom</a>
+                <a href="#">Etsy Germany</a>
+                <a href="#">Etsy Canada</a>
+            </div>
+            <div class="footer-col">
+                <h5>Sell</h5>
+                <a href="#">Sell on Etsy</a>
+                <a href="#">Teams</a>
+                <a href="#">Forums</a>
+                <a href="#">Affiliates & Creators</a>
+            </div>
+            <div class="footer-col">
+                <h5>About</h5>
+                <a href="#">Etsy, Inc.</a>
+                <a href="#">Policies</a>
+                <a href="#">Investors</a>
+                <a href="#">Careers</a>
+                <a href="#">Press</a>
+                <a href="#">Impact</a>
+                <a href="#">Legal imprint</a>
+            </div>
+            <div class="footer-col">
+                <h5>Help</h5>
+                <a href="#">Help Center</a>
+                <a href="#">Privacy settings</a>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<div class="footer-bottom">
+    <div class="footer-bottom-inner">
+        <span><i class="fas fa-globe me-1"></i> Indonesia | English (US) | Rp (IDR)</span>
+        <span>
+            © 2026 Etsy, Inc.
+            <a href="#">Terms of Use</a>
+            <a href="#">Privacy</a>
+            <a href="#">Interest-based ads</a>
+            <a href="#">Local Shops</a>
+            <a href="#">Regions</a>
+        </span>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Countdown timer
+    function updateTimer() {
+        const el = document.getElementById('countdown');
+        if (!el) return;
+        let [h, m, s] = el.textContent.replace('Fresh deals in ', '').split(':').map(Number);
+        if (s > 0) s--;
+        else if (m > 0) { m--; s = 59; }
+        else if (h > 0) { h--; m = 59; s = 59; }
+        el.textContent = `Fresh deals in ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+    setInterval(updateTimer, 1000);
+</script>
+</body>
+</html>
